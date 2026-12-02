@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}My Sticky Notes{% endblock %}
+
+{% block content %}
+
+<h2>All Sticky Notes</h2>
+
+<a href="{% url 'note_create' %}">+ Add New Note</a>
+
+<hr>
+
+{% for note in notes %}
+    <div>
+        <h3>
+            <a href="{% url 'note_detail' note.pk %}">
+                {{ note.title }}
+            </a>
+        </h3>
+
+        <p>{{ note.content }}</p>
+        <small>Created: {{ note.created_at }}</small>
+    </div>
+    <hr>
+{% empty %}
+    <p>No sticky notes yet. Create your first note!</p>
+{% endfor %}
+
+{% endblock %}
